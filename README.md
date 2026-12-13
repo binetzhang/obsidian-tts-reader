@@ -8,6 +8,8 @@
 - 三种语音引擎 + 一个"自定义接口"引擎：安卓没有系统语音也能用
 - 支持朗读整篇笔记、选中文字，或在文件列表长按某篇笔记直接朗读
 
+> 不想自己编译？直接到 [Releases](https://github.com/binetzhang/obsidian-tts-reader/releases/latest) 下载现成的 `tts-reader-1.0.0.zip`。
+
 ## 语音引擎
 
 | 引擎 | 是否需要网络 | 是否需要 Key | 说明 |
@@ -21,15 +23,16 @@
 
 ## 安装到 Obsidian
 
-### 方式一：直接把编译好的文件放进插件目录（推荐安卓用）
+### 方式一：直接下载编译好的文件（推荐安卓用）
 
-1. 在库里创建目录：`<你的库>/.obsidian/plugins/tts-reader/`
-2. 把下面三个文件复制进去：
+1. 打开 [Releases 页面](https://github.com/binetzhang/obsidian-tts-reader/releases/latest)，下载 `tts-reader-1.0.0.zip`（或单独下载 `main.js`、`manifest.json`、`styles.css` 三个附件）。
+2. 在库里创建目录：`<你的库>/.obsidian/plugins/tts-reader/`
+3. 把下面三个文件放进该目录（用 zip 的话解压后直接放）：
    - `main.js`
    - `manifest.json`
    - `styles.css`
-3. 重启 Obsidian（或重新打开库）。
-4. 设置 → 第三方插件 → 关闭“安全模式” → 找到 **TTS Reader** → 启用。
+4. 重启 Obsidian（或重新打开库）。
+5. 设置 → 第三方插件 → 关闭“安全模式” → 找到 **TTS Reader** → 启用。
 
 安卓上的库目录示例：
 
@@ -39,7 +42,7 @@
 
 如果库放在 Synology Drive、坚果云等同步目录里，也可以先在电脑上放好再同步到手机。
 
-仓库根目录的 `dist/tts-reader-1.0.0.zip` 就是这三个文件，解压后放进上面的目录即可。
+> 本仓库只提交源码，`main.js` 属于构建产物（已写入 `.gitignore`），所以请从 Releases 获取，而不是直接 clone 仓库。
 
 ### 方式二：从源码构建
 
