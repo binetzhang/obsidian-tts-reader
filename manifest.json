@@ -1,0 +1,10 @@
+{
+	"id": "tts-reader",
+	"name": "TTS Reader",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "把笔记文字朗读出来：系统语音、免密钥在线语音、OpenAI 兼容接口、自定义任意 TTS 接口，带悬浮播放条与续读。",
+	"author": "OpenCode",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}

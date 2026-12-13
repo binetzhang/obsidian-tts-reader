@@ -1,0 +1,200 @@
+/* ===== TTS Reader 悬浮播放条 ===== */
+
+.tts-bar {
+	position: fixed;
+	left: 50%;
+	bottom: 18px;
+	transform: translateX(-50%);
+	z-index: var(--layer-popover, 30);
+	width: min(560px, calc(100vw - 24px));
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 10px 12px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 14px;
+	background-color: var(--background-primary);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+	color: var(--text-normal);
+	overflow: hidden;
+	animation: tts-slide-up 150ms ease-out;
+}
+
+@keyframes tts-slide-up {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 12px);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+}
+
+.tts-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 3px;
+	background-color: var(--background-modifier-border);
+	pointer-events: none;
+}
+
+.tts-progress-fill {
+	height: 100%;
+	width: 0%;
+	background-color: var(--interactive-accent);
+	transition: width 200ms linear;
+}
+
+.tts-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 22px;
+}
+
+.tts-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding-right: 4px;
+}
+
+.tts-sentence {
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--text-normal);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	min-height: 1.5em;
+	word-break: break-word;
+}
+
+.tts-controls {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 2px;
+}
+
+.tts-spacer {
+	flex: 1 1 auto;
+}
+
+.tts-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: none;
+	border-radius: 10px;
+	background-color: transparent;
+	background-image: none;
+	color: var(--text-muted);
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.tts-icon-btn:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.tts-icon-btn:active {
+	transform: scale(0.94);
+}
+
+.tts-icon-btn svg {
+	width: 18px;
+	height: 18px;
+}
+
+.tts-main-btn {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.tts-main-btn:hover {
+	background-color: var(--interactive-accent-hover);
+	color: var(--text-on-accent);
+}
+
+.tts-main-btn svg {
+	width: 20px;
+	height: 20px;
+}
+
+.tts-speed-btn {
+	width: auto;
+	min-width: 48px;
+	padding: 0 8px;
+	font-size: 12px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.tts-close {
+	width: 26px;
+	height: 26px;
+	border-radius: 8px;
+}
+
+.tts-close svg {
+	width: 15px;
+	height: 15px;
+}
+
+/* 移动端：贴在底部导航栏上方，撑满宽度 */
+body.is-mobile .tts-bar {
+	left: 8px;
+	right: 8px;
+	bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+	width: auto;
+	transform: none;
+	animation: none;
+	border-radius: 14px;
+	padding: 10px 12px 6px;
+}
+
+body.is-mobile .tts-icon-btn {
+	width: 40px;
+	height: 40px;
+}
+
+body.is-mobile .tts-main-btn {
+	width: 46px;
+	height: 46px;
+}
+
+body.is-mobile .tts-sentence {
+	font-size: 14px;
+	-webkit-line-clamp: 2;
+}
+
+/* 设置页提示列表 */
+.tts-tips {
+	margin: 4px 0 16px;
+	padding-left: 1.2em;
+}
+
+.tts-tips li {
+	margin: 4px 0;
+	color: var(--text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
